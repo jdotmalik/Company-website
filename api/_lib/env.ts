@@ -9,7 +9,7 @@ export function requireEnv(name: string): string {
   return value;
 }
 
-export const DEFAULT_ONBOARDING_RECIPIENT = "mailing.tttt@gmail.com";
+export const DEFAULT_ONBOARDING_RECIPIENT = "jdotmalik@gmail.com";
 
 export const onboardingRecipient = (): string =>
   process.env.ONBOARDING_RECIPIENT?.trim() || DEFAULT_ONBOARDING_RECIPIENT;
