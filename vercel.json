@@ -1,5 +1,9 @@
 
 {
+  "functions": {
+    "api/onboarding/submit.ts": { "maxDuration": 60 },
+    "api/onboarding/sign.ts": { "maxDuration": 10 }
+  },
   "rewrites": [
     { "source": "/the-tribe", "destination": "/index.html" },
     { "source": "/what-we-build", "destination": "/index.html" },

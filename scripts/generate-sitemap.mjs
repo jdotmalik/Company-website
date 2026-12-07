@@ -8,13 +8,16 @@ import { dirname, join } from "node:path";
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, "..");
 const SITE_URL = "https://techtrailblazerstribe.com";
+const NOINDEX_PATHS = new Set(["/onboarding"]);
 
 const app = readFileSync(join(ROOT, "src", "App.tsx"), "utf8");
 
 // Collect route paths, dropping the catch-all ("*") and dynamic (":param") ones.
 const paths = Array.from(app.matchAll(/path="([^"]+)"/g))
   .map((m) => m[1])
-  .filter((p) => p !== "*" && !p.includes(":"));
+  .filter((p) => p !== "*" && !p.includes(":"))
+  // Private, link-only pages (noindex) stay out of the sitemap.
+  .filter((p) => !NOINDEX_PATHS.has(p));
 
 const unique = Array.from(new Set(paths)).sort();
 

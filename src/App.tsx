@@ -27,6 +27,7 @@ const MvpDevelopment = lazy(() => import("./pages/MvpDevelopment"));
 const Cybersecurity = lazy(() => import("./pages/Cybersecurity"));
 const ECommerce = lazy(() => import("./pages/ECommerce"));
 const Careers = lazy(() => import("./pages/Careers"));
+const Onboarding = lazy(() => import("./pages/Onboarding"));
 const ContactPage = lazy(() => import("./pages/Contact"));
 const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
 const TermsOfService = lazy(() => import("./pages/TermsOfService"));
@@ -86,6 +87,7 @@ const AppRoutes = () => {
         <Route path="/what-we-build" element={<WhatWeBuild />} />
         <Route path="/trail-stories" element={<TrailStoriesPage />} />
         <Route path="/careers" element={<Careers />} />
+        <Route path="/onboarding" element={<Onboarding />} />
         <Route path="/contact" element={<ContactPage />} />
         <Route path="/privacy-policy" element={<PrivacyPolicy />} />
         <Route path="/terms-of-service" element={<TermsOfService />} />

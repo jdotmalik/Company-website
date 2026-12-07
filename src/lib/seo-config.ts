@@ -32,6 +32,8 @@ export interface ResolvedSeo {
 interface PageMeta {
   title: string;
   description: string;
+  /** Shared by direct link only; keep out of search results. */
+  noindex?: boolean;
 }
 
 interface CaseStudyMeta {
@@ -67,6 +69,11 @@ const PAGES: Record<string, PageMeta> = {
     title: "Careers — Join the Tribe | Tech Trailblazers Tribe",
     description:
       "Join Tech Trailblazers Tribe. Explore open roles and help us build technology with soul and strategy for ambitious businesses worldwide.",
+  },
+  "/onboarding": {
+    title: "Employee Onboarding | Tech Trailblazers Tribe",
+    description: "Onboarding form for new Tech Trailblazers Tribe team members.",
+    noindex: true,
   },
   "/contact": {
     title: "Contact Us | Tech Trailblazers Tribe",
@@ -278,7 +285,7 @@ export function resolveSeo(pathname: string): ResolvedSeo {
       canonical,
       ogImage: SITE.ogImage,
       type: "website",
-      noindex: false,
+      noindex: page.noindex ?? false,
       jsonLd,
     };
   }

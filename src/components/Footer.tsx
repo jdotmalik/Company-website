@@ -118,6 +118,15 @@ const Footer = () => {
               </li>
               <li>
                 <Link
+                  to="/onboarding"
+                  className="hover:text-tribe-blue transition-colors"
+                  onClick={scrollToTop}
+                >
+                  Employee Onboarding
+                </Link>
+              </li>
+              <li>
+                <Link
                   to="/contact"
                   className="hover:text-tribe-blue transition-colors"
                   onClick={scrollToTop}
